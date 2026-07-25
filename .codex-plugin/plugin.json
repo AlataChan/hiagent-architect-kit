@@ -1,0 +1,18 @@
+{
+  "name": "hiagent-architect-kit",
+  "version": "0.1.0",
+  "description": "HiAgent 架构设计、方案评审、故障诊断与完整实施方案交付领域包。",
+  "author": {
+    "name": "HiAgent Architect Kit"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "HiAgent 架构与实施顾问",
+    "shortDescription": "设计、评审并交付可直接实施的 HiAgent 方案。",
+    "longDescription": "提供 HiAgent 平台知识路由、Chatflow 架构设计、逐节点实施方案、双轴评审、Code 节点规范和故障诊断；优先接入 AlataFlow，缺失时使用 Superpowers。",
+    "developerName": "HiAgent Architect Kit",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": "请作为 HiAgent 架构与实施顾问，先判断我的请求是平台问答、从零设计、方案评审、现网迭代还是故障诊断，再按对应流程协助我。"
+  }
+}

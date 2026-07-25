@@ -1,0 +1,40 @@
+{
+  "name": "hiagent-architect-kit",
+  "version": "0.1.0",
+  "description": "Portable HiAgent solution architecture and implementation-plan companion for AlataFlow, with Superpowers fallback.",
+  "type": "module",
+  "bin": {
+    "hiagent-architect": "./bin/hiagent-architect.mjs"
+  },
+  "files": [
+    ".codex-plugin/",
+    "agents/",
+    "skills/",
+    "adapters/",
+    "references/",
+    "templates/",
+    "lib/",
+    "bin/",
+    "docs/",
+    "tests/",
+    "README.md",
+    "AGENTS.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "verify": "node bin/hiagent-architect.mjs verify"
+  },
+  "keywords": [
+    "hiagent",
+    "agent",
+    "chatflow",
+    "alataflow",
+    "superpowers",
+    "agent-skills"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
