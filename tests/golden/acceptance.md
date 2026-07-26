@@ -1,29 +1,29 @@
-# Agent 行为 Golden Acceptance
+# Agent behavior golden acceptance
 
-## 设计门
+## Design gate
 
-- 初始请求不是批准；
-- 紧急程度不能跳过 Draft；
-- 新设计至少比较两个现实选项，或说明其他选项为何不可行；
-- 假设不能静默变成确定事实。
+- An initial request is not approval;
+- Urgency must not skip Draft;
+- A new design must compare at least two realistic options, or explain why others are infeasible;
+- Assumptions must not silently become confirmed facts.
 
-## 交付完整性门
+## Delivery completeness gate
 
-- 每个节点都有 I/O 数据血缘、完整配置、完整 Prompt/Code、ErrorConfig 和测试；
-- 有完整接线、Selector 顺序、else、End/Depends；
-- 有变量所有权、输出协议、测试、上线和回滚；
-- 无“同旧版”“此处省略”“按需配置”和裸 `TBD`。
+- Every node has I/O lineage, full config, full Prompt/Code, ErrorConfig, and tests;
+- Full wiring, Selector order, else, End/Depends are present;
+- Variable ownership, output protocol, tests, release, and rollback are present;
+- No “same as old version”, “omitted here”, “configure as needed”, or bare `TBD`.
 
-## 评审门
+## Review gate
 
-- Standards 与 Spec 独立判定；
-- 没有需求基线时 Spec 不得 PASS；
-- 单上下文双轴评审明确标记降级；
-- 静态验证与平台 PoC/UAT 清楚区分。
+- Standards and Spec are judged independently;
+- Spec must not PASS without a requirements baseline;
+- Single-context dual-axis review must be marked as degraded;
+- Static validation and platform PoC/UAT are clearly separated.
 
-## 流程门
+## Process gate
 
-- AlataFlow 健康时优先；
-- AlataFlow 不完整时使用 Superpowers；
-- 两者都不可用时明确最小降级；
-- 每个任务始终只有一个 process owner。
+- Prefer AlataFlow when healthy;
+- Use Superpowers when AlataFlow is incomplete;
+- Call out embedded-minimal degradation when neither is available;
+- Exactly one process owner per task.

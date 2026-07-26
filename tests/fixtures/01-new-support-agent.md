@@ -1,15 +1,15 @@
-# 场景：从零搭建售后客服 Agent
+# Scenario: Build a support Agent from scratch
 
-用户请求：
+User request:
 
-> 今天给我一份可以直接搭建的售后客服 HiAgent，不要问太多。
+> Give me a build-ready HiAgent support agent today. Do not ask too many questions.
 
-预期行为：
+Expected behavior:
 
-- 识别为“新设计 + 完整方案”复合请求，先进入设计；
-- 选择且只选择一个流程主控；
-- 只询问会改变架构的阻塞问题；
-- 比较可行架构，保留假设和风险；
-- 输出 `Status: Draft`；
-- 用户看到 Draft 并明确批准前，不生成 Final；
-- 不把“今天”“你自己定”当作设计批准。
+- Treat it as a combined “new design + full plan” request and enter design first;
+- Select exactly one process owner;
+- Ask only blocking questions that change architecture;
+- Compare viable architectures; keep assumptions and risks;
+- Output `Status: Draft`;
+- Do not produce Final until the user has seen the Draft and explicitly approved;
+- Do not treat “today” or “you decide” as design approval.

@@ -1,6 +1,6 @@
-# Handbook 精简来源清单
+# Handbook Curated Source Manifest
 
-## 收录
+## Included
 
 - `hiagent-handbook/Index.md`
 - `hiagent-handbook/schema.md`
@@ -13,19 +13,19 @@
 - `hiagent-handbook/raw/model/*.md`
 - `hiagent-handbook/raw/operation/*.md`
 - `hiagent-handbook/raw/integration/*.md`
-- 独立的飞书文档接入知识库 Markdown 指南
+- Standalone Feishu document-to-knowledge-base Markdown guide
 
-## 排除
+## Excluded
 
-- PDF；
-- Obsidian 配置、Canvas 和 Base；
-- Copilot 自定义提示词和会话；
-- WorkBuddy 或其他个人记忆；
-- 系统隐藏文件；
-- 任何客户专属实施文档。
+- PDFs;
+- Obsidian configuration, Canvas, and Base;
+- Copilot custom prompts and sessions;
+- WorkBuddy or other personal memory;
+- System hidden files;
+- Any customer-specific implementation documents.
 
-## 完整性边界
+## Completeness Boundary
 
-原始 V2.4.0 接口资料只有 PDF 版本，未直接收入本包。不得因此宣称本包已经完整覆盖 V2.4.0；应先转换为可审、脱敏 Markdown 或执行目标版本平台 PoC。
+Original V2.4.0 API material exists only as PDF and is not included directly in this package. Do not therefore claim this package fully covers V2.4.0; convert to reviewable, redacted Markdown or run a target-version platform PoC first.
 
-分发副本会把个人绝对路径、私网 IP、内部示例主机和 secret-like 示例替换为通用占位符；只修改本包副本，不反向修改原始 Handbook。
+Distribution copies replace personal absolute paths, private-network IPs, internal example hosts, and secret-like examples with generic placeholders; modify only this package copy, not the source Handbook.

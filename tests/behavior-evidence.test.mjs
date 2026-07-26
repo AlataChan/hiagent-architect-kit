@@ -20,6 +20,6 @@ test("release includes seven executed pressure-test records", () => {
     const id = `PT-${String(index).padStart(2, "0")}`;
     assert.match(report, new RegExp(`\\| ${id} \\|[^\\n]+\\| PASS \\|`));
   }
-  assert.match(report, /隔离上下文/);
-  assert.match(report, /人工压力测试，不属于 npm 自动执行/);
+  assert.match(report, /isolated context/i);
+  assert.match(report, /manual pressure test/i);
 });

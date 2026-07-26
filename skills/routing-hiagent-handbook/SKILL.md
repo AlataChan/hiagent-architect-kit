@@ -34,7 +34,7 @@ Read `references/hiagent-runtime-rules.md` for verified runtime overrides and `r
 4. verified runtime override with evidence;
 5. inference, explicitly labelled and requiring PoC.
 
-When sources conflict, prefer the version matching the target environment. If the target version is unknown and the difference affects implementation, return `TBD（阻塞）`.
+When sources conflict, prefer the version matching the target environment. If the target version is unknown and the difference affects implementation, return `TBD (blocking)`.
 
 If the target version is known but evidence covers only an earlier version, do not extrapolate compatibility. State the earlier-version fact and mark the target-version behavior unconfirmed until matching documentation is normalized or a platform PoC is executed.
 

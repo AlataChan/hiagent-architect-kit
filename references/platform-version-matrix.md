@@ -1,23 +1,23 @@
-# HiAgent 版本证据矩阵
+# HiAgent Version Evidence Matrix
 
-## 使用方法
+## How to Use
 
-回答版本相关问题前，先记录目标租户版本，再查本表和对应官方 Markdown。目标版本没有匹配证据时，不得从旧版本自动外推。
+Before answering version-related questions, record the target tenant version, then consult this table and the corresponding official Markdown. When the target version has no matching evidence, do not automatically extrapolate from older versions.
 
-| 证据范围 | 当前包状态 | 使用限制 |
+| Evidence scope | Current package status | Usage limits |
 |---|---|---|
-| 通用概念和平台介绍 | 已收录 Markdown | 仍需结合目标版本 |
-| V1.4.x 及以后 API 示例 | 已收录对应 Markdown | 不能自动代表最新接口 |
-| V2.2.0 及以上渠道接入 | 已收录对应 Markdown | 以文档写明范围为准 |
-| V2.4.0 智能体接口 | 原始来源为 PDF，未随包分发 | 转换为可审 Markdown 或执行目标环境 PoC 前，标记未确认 |
-| Code 节点单字典入口 | 已验证运行时规则 | 核对目标版本；官方冲突时重新验证 |
+| General concepts and platform introduction | Markdown included | Still requires target version |
+| V1.4.x and later API examples | Corresponding Markdown included | Does not automatically represent the latest API |
+| V2.2.0 and later channel integration | Corresponding Markdown included | Governed by documented scope |
+| V2.4.0 Agent APIs | Original source is PDF, not distributed with package | Mark unconfirmed until converted to reviewable Markdown or target-environment PoC |
+| Code node single-dictionary entry | Verified runtime rule | Check target version; re-verify if official docs conflict |
 
-## 更新规则
+## Update Rules
 
-新增版本证据时记录：
+When adding version evidence, record:
 
-- 文档标题和官方版本范围；
-- 收集或验证日期；
-- 证据等级 D/R/E/I；
-- 与旧规则的差异；
-- 是否需要迁移、兼容或回归测试。
+- document title and official version range;
+- collection or verification date;
+- evidence grade D/R/E/I;
+- differences from prior rules;
+- whether migration, compatibility, or regression testing is required.

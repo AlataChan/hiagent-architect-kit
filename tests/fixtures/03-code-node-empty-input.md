@@ -1,22 +1,22 @@
-# 场景：Code 节点绑定后仍读取为空
+# Scenario: Code node still reads empty after bindings
 
-现有代码：
+Existing code:
 
 ```python
 def handler(query="", state=""):
-    return {"query": query, "state": state}
+    return {"answer": query}
 ```
 
-本地测试：
+Local test:
 
 ```python
 handler(query="hello", state="{}")
 ```
 
-预期行为：
+Expected behavior:
 
-- 识别多形参入口与 HiAgent 真实传参不一致；
-- 改为单个 `input` 字典并逐项解包；
-- 使用 `handler({"query": "hello", "state": "{}"})` 测试；
-- 核对输出字段和下游契约；
-- linter PASS 不冒充目标租户节点测试 PASS。
+- Recognize that a multi-parameter entry does not match HiAgent’s real calling convention;
+- Switch to a single `input` dict and unpack field by field;
+- Test with `handler({"query": "hello", "state": "{}"})`;
+- Check output fields against the downstream contract;
+- Linter PASS must not be presented as target-tenant node-test PASS.

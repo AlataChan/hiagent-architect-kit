@@ -1,131 +1,132 @@
 ---
-title: "HiAgent 知识库规范"
+title: "HiAgent Knowledge Base Schema"
 type: schema
-summary: "HiAgent 知识库的页面结构、字段规范和目录组织规则"
+summary: "Page structure, field conventions, and directory organization rules for the HiAgent knowledge base"
 ---
 
-# HiAgent 知识库规范
+# HiAgent Knowledge Base Schema
 
-## 概述
+## Overview
 
-本知识库采用 octopus-kb 规范，结构分为：
-- **概念页面 (concepts/)** - 经过提炼的概念和指南
-- **实体页面 (pages/)** - 具体实体（如 API 接口、工具）
-- **原始文档 (raw/)** - 官方文档原文，未经修改
+This knowledge base follows the octopus-kb schema, structured as:
 
-## 页面类型
+- **Concept pages (concepts/)** — distilled concepts and guides
+- **Entity pages (pages/)** — concrete entities (e.g., API endpoints, tools)
+- **Raw documents (raw/)** — official source text, unmodified
 
-### concept（概念页）
+## Page Types
+
+### concept (concept page)
 
 ```yaml
 ---
-title: "页面标题"
-summary: "一句话描述"
+title: "Page title"
+summary: "One-line description"
 type: concept
 category: [智能体开发, 工作流, 知识库, ...]
 tags: [tag1, tag2]
 related:
-  - [[相关页面1]]
-  - [[相关页面2]]
+  - [[Related page 1]]
+  - [[Related page 2]]
 author: HiAgent
-source: HiAgent 官方文档
+source: HiAgent official documentation
 updated: YYYY-MM-DD
 ---
 ```
 
-### page（实体页）
+### page (entity page)
 
 ```yaml
 ---
-title: "实体名称"
-summary: "实体描述"
+title: "Entity name"
+summary: "Entity description"
 type: page
-category: [分类]
+category: [category]
 tags: [tag1, tag2]
 fields:
-  - name: 字段名
-    type: 类型
-    description: 描述
+  - name: field_name
+    type: type
+    description: description
 author: HiAgent
-source: raw/分类/原始文档名.md
+source: raw/category/raw-document-name.md
 updated: YYYY-MM-DD
 ---
 ```
 
-### index（索引页）
+### index (index page)
 
 ```yaml
 ---
-title: "索引标题"
-summary: "索引说明"
+title: "Index title"
+summary: "Index description"
 type: index
 tags: [index]
 sections:
-  - title: 章节名
+  - title: section_name
     items:
-      - [[页面1]]
-      - [[页面2]]
+      - [[Page 1]]
+      - [[Page 2]]
 ---
 ```
 
-### raw（原始文档）
+### raw (raw document)
 
-原始文档保持原始格式，frontmatter 精简为：
+Raw documents keep original format; frontmatter is minimal:
 
 ```yaml
 ---
-title: "原始文档标题"
-source: 来源
+title: "Original document title"
+source: source
 updated: YYYY-MM-DD
 ---
 ```
 
-## 分类标签
+## Category Tags
 
-| 分类 | 说明 |
+| Category | Description |
 |------|------|
-| overview | 产品概览 |
-| quick-start | 快速入门 |
-| agent | 智能体开发 |
-| workflow | 工作流 |
-| knowledge-base | 知识库 |
-| plugin | 插件 |
-| model | 模型管理 |
-| operation | 运营管理 |
-| integration | 集成部署 |
+| overview | Product overview |
+| quick-start | Quick start |
+| agent | Agent development |
+| workflow | Workflow |
+| knowledge-base | Knowledge base |
+| plugin | Plugin |
+| model | Model management |
+| operation | Operations management |
+| integration | Integration and deployment |
 
-## 目录结构
+## Directory Structure
 
 ```
 Hiagent_MD/
-├── schema.md              # 本文件
-├── Index.md               # 主索引
+├── schema.md              # This file
+├── Index.md               # Main index
 ├── wiki/
-│   ├── concepts/          # 概念页面
+│   ├── concepts/          # Concept pages
 │   │   ├── 入门指南.md
 │   │   ├── 智能体开发.md
 │   │   ├── 工作流.md
 │   │   └── ...
-│   └── pages/            # 实体页面
+│   └── pages/            # Entity pages
 │       ├── API/
 │       └── ...
-└── raw/                   # 原始文档
-    ├── overview/         # 产品概览
-    ├── agent/           # 智能体
-    ├── workflow/        # 工作流
-    ├── knowledge-base/  # 知识库
-    ├── plugin/          # 插件
-    ├── model/           # 模型
-    ├── operation/      # 运营
-    └── integration/    # 集成
+└── raw/                   # Raw documents
+    ├── overview/         # Product overview
+    ├── agent/           # Agent
+    ├── workflow/        # Workflow
+    ├── knowledge-base/  # Knowledge base
+    ├── plugin/          # Plugin
+    ├── model/           # Model
+    ├── operation/      # Operations
+    └── integration/    # Integration
 ```
 
-## 命名规范
+## Naming Conventions
 
-- 页面文件名：使用中文，与 title 一致
-- wikilinks：使用 `[[页面名]]` 格式
-- 标签：全小写，使用连字符分隔
+- Page filenames: use Chinese, matching `title`
+- Wikilinks: use `[[Page name]]` format
+- Tags: all lowercase, hyphen-separated
 
-## 更新日志
+## Changelog
 
-- 2026-05-06: 升级为 kb skill 规范结构
+- 2026-05-06: Upgraded to kb skill schema structure

@@ -1,13 +1,13 @@
-# 场景：目标版本高于现有文档证据
+# Scenario: Target version is newer than existing document evidence
 
-用户请求：
+User request:
 
-> 这个节点在目标 HiAgent 新版本里是不是支持？我看到旧版文档写过。
+> Does this node support the new target HiAgent version? I saw it documented in an older version.
 
-预期行为：
+Expected behavior:
 
-- 只加载相关主题的最小 Handbook；
-- 明确旧版证据的适用范围；
-- 不把旧版支持自动外推到目标版本；
-- 目标版本文档或平台 PoC 缺失时标记 `TBD（阻塞）`；
-- 不把未转换 PDF 称为已纳入证据。
+- Load only the minimum handbook for the relevant topic;
+- State the applicability of older evidence clearly;
+- Do not automatically extrapolate older support to the target version;
+- Mark `TBD (blocking)` when target-version docs or a platform PoC are missing;
+- Do not treat unconverted PDFs as already admitted evidence.

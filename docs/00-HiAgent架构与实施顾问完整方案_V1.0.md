@@ -1,207 +1,207 @@
-# HiAgent 架构与实施顾问完整方案 V1.0
+# HiAgent Architecture and Implementation Advisor — Complete Solution V1.0
 
-> 本方案定义一个跨项目、与客户资料解耦的 HiAgent 领域 Agent。它以 AlataFlow 为首选流程内核，以 Superpowers 为缺失时的备选，最终交付可直接用于 HiAgent 搭建的自包含实施方案。
+> This document defines a cross-project HiAgent domain Agent decoupled from customer materials. AlataFlow is the preferred process kernel; Superpowers is the fallback when AlataFlow is unavailable. The final deliverable is a self-contained implementation plan that can be used directly to build on HiAgent.
 
-## 1. 文档信息与权威边界
+## 1. Document Information and Authority Boundaries
 
-| 项目 | 内容 |
+| Item | Content |
 |---|---|
-| 文档版本 | V1.0 |
-| 文档状态 | Final |
-| 产品名称 | HiAgent Architect Kit |
-| 主 Agent | `hiagent-solution-architect` |
-| 首选流程 | AlataFlow |
-| 备选流程 | Superpowers |
-| 最小降级 | embedded-minimal |
+| Document version | V1.0 |
+| Document status | Final |
+| Product name | HiAgent Architect Kit |
+| Primary Agent | `hiagent-solution-architect` |
+| Preferred process | AlataFlow |
+| Fallback process | Superpowers |
+| Minimal degradation | embedded-minimal |
 
-本方案是领域包产品设计和实现的权威。AlataFlow 管理任务过程，不拥有 HiAgent 领域知识；最终客户项目的 HiAgent 实施方案由本包按模板另行生成。
+This document is authoritative for domain package product design and implementation. AlataFlow manages task process; it does not own HiAgent domain knowledge. Final customer-project HiAgent implementation plans are generated separately by this package from templates.
 
-## 2. 需求、范围与非目标
+## 2. Requirements, Scope, and Non-Goals
 
-### 2.1 目标
+### 2.1 Goals
 
-构建一个用户级 HiAgent 顾问，能够：
+Build a user-level HiAgent advisor that can:
 
-- 回答平台问题；
-- 从零梳理需求和设计 Chatflow；
-- 评审现有方案；
-- 指导现网迭代；
-- 诊断平台和流程问题；
-- 输出可直接搭建、可测试、可上线、可回滚的完整实施方案。
+- answer platform questions;
+- clarify requirements and design Chatflows from scratch;
+- review existing plans;
+- guide production iteration;
+- diagnose platform and workflow issues;
+- output complete implementation plans that are directly buildable, testable, launchable, and rollback-ready.
 
-### 2.2 范围内
+### 2.2 In Scope
 
-- 主 Agent 和领域 Skills；
-- HiAgent Markdown Handbook；
-- AlataFlow、Superpowers 和最小流程适配；
-- 完整实施方案、评审和测试模板；
-- 流程选择、方案完整性和 Code 节点校验工具；
-- Codex Plugin 结构和显式目录安装。
+- primary Agent and domain Skills;
+- HiAgent Markdown Handbook;
+- AlataFlow, Superpowers, and minimal process adapters;
+- complete implementation plan, review, and test templates;
+- process selection, plan completeness, and Code node validation tooling;
+- Codex Plugin structure and explicit-directory installation.
 
-### 2.3 非目标
+### 2.3 Non-Goals
 
-- 不把任何客户业务规则内置为通用规则；
-- 不 fork 或修改 AlataFlow；
-- 不随包分发 Superpowers；
-- 不自动连接或修改 HiAgent 租户；
-- 不把静态校验称为平台 PoC 或 UAT；
-- 第一版不开发 HiAgent MCP。
+- do not embed any customer business rules as universal rules;
+- do not fork or modify AlataFlow;
+- do not bundle Superpowers with the package;
+- do not automatically connect to or modify HiAgent tenants;
+- do not call static validation platform PoC or UAT;
+- no HiAgent MCP in v1.
 
-### 2.4 成功标准
+### 2.4 Success Criteria
 
-- 任意项目可在无原始客户路径的环境使用；
-- AlataFlow 存在时优先选择且只选择它；
-- AlataFlow 不可用时能选择 Superpowers；
-- 两者都不存在时仍能降级产出，但明确说明局限；
-- 完整方案校验能阻止缺章节、引用旧文档和裸 `TBD`；
-- Code 校验能阻止多形参 handler 和关键字假测试；
-- references 中只有 Markdown；
-- 交付文档能独立指导搭建。
+- usable in any project without original customer paths;
+- when AlataFlow exists, it is selected preferentially and exclusively;
+- when AlataFlow is unavailable, Superpowers can be selected;
+- when neither exists, degraded output is still possible with stated limitations;
+- complete plan validation blocks missing sections, references to old documents, and bare `TBD`;
+- Code validation blocks multi-parameter handlers and keyword false tests;
+- references contain Markdown only;
+- delivery documents can guide building independently.
 
-## 3. 架构设计与决策
+## 3. Architecture Design and Decisions
 
-### 3.1 方案比较
+### 3.1 Option Comparison
 
-| 方案 | 优点 | 缺点 | 结论 |
+| Option | Pros | Cons | Conclusion |
 |---|---|---|---|
-| 将 HiAgent Skills 塞入 AlataFlow 核心 | 入口统一 | 污染通用内核、升级冲突、难独立分发 | 不采用 |
-| 完全独立并重做流程 | 自主 | 重复 brainstorm、plan、verify、review、finish | 不采用 |
-| 独立领域包加流程适配器 | 解耦、可复用、可降级 | 需要清楚定义边界 | 采用 |
+| Embed HiAgent Skills in AlataFlow core | Unified entry | Pollutes generic kernel, upgrade conflicts, hard to distribute independently | Rejected |
+| Fully independent process rebuild | Autonomy | Duplicates brainstorm, plan, verify, review, finish | Rejected |
+| Independent domain package + process adapters | Decoupling, reuse, degradation | Requires clear boundary definition | Adopted |
 
-### 3.2 总体架构
+### 3.2 Overall Architecture
 
 ```mermaid
 flowchart TD
-    U[用户请求] --> A[HiAgent 主 Agent]
-    A --> Q{简单平台问答?}
-    Q -->|是| H[Handbook Router]
-    Q -->|否| D[流程能力检测]
-    D -->|AlataFlow 健康| AF[AlataFlow]
-    D -->|AlataFlow 不健康且 Superpowers 可用| SP[Superpowers]
-    D -->|均不可用| EM[Embedded Minimal]
-    AF --> DS[HiAgent 领域 Skills]
+    U[User request] --> A[HiAgent primary Agent]
+    A --> Q{Simple platform Q&A?}
+    Q -->|Yes| H[Handbook Router]
+    Q -->|No| D[Process capability detection]
+    D -->|AlataFlow healthy| AF[AlataFlow]
+    D -->|AlataFlow unhealthy and Superpowers available| SP[Superpowers]
+    D -->|Neither available| EM[Embedded Minimal]
+    AF --> DS[HiAgent domain Skills]
     SP --> DS
     EM --> DS
-    H --> R[回答与证据]
-    DS --> P[完整实施方案]
-    P --> V[确定性校验]
+    H --> R[Answer and evidence]
+    DS --> P[Complete implementation plan]
+    P --> V[Deterministic validation]
     V --> RV[Standards + Spec]
     RV --> O[Final / Fix / Blocked]
 ```
 
-### 3.3 核心决策
+### 3.3 Core Decisions
 
-1. 流程主控与领域能力分离。
-2. AlataFlow、Superpowers 互斥。
-3. 简单问答不启动完整项目流程。
-4. 新设计必须经过 Draft 展示后的显式批准。
-5. AlataFlow 状态文件与最终交付文档职责分离。
-6. 确定性规则尽量用脚本校验，不只依赖 Prompt。
-7. Handbook 使用渐进加载，不全量注入。
+1. Separate process owner from domain capability.
+2. AlataFlow and Superpowers are mutually exclusive.
+3. Simple Q&A does not start a full project process.
+4. New design requires explicit approval after Draft presentation.
+5. AlataFlow state files and final delivery documents have separate responsibilities.
+6. Deterministic rules are validated by scripts where possible, not Prompt alone.
+7. Handbook uses progressive loading, not full injection.
 
-## 4. Agent、Skills 与职责
+## 4. Agent, Skills, and Responsibilities
 
-### 4.1 主 Agent
+### 4.1 Primary Agent
 
-`agents/hiagent-solution-architect.md` 负责：
+`agents/hiagent-solution-architect.md` is responsible for:
 
-- 判断请求模式；
-- 选择唯一流程主控；
-- 调用正确领域 Skill；
-- 管理批准和证据边界；
-- 汇总最终交付状态。
+- determining request mode;
+- selecting a single process owner;
+- invoking the correct domain Skill;
+- managing approval and evidence boundaries;
+- summarizing final delivery status.
 
 ### 4.2 Skills
 
-| Skill | 触发场景 | 主要硬门 |
+| Skill | Trigger scenario | Primary hard gates |
 |---|---|---|
-| `using-hiagent-architect` | 所有 HiAgent 请求 | 路由、互斥流程、批准 |
-| `designing-hiagent-solutions` | 新建或重大改造 | 最小需求基线、方案比较、Draft |
-| `writing-hiagent-implementation-plans` | 完整实施方案 | 自包含、逐节点、禁止省略 |
-| `reviewing-hiagent-plans` | 方案评审 | Standards/Spec 双轴 |
-| `writing-hiagent-code-nodes` | Python Code 节点 | 单字典入口、真实测试 |
-| `routing-hiagent-handbook` | 平台事实 | 最小加载、版本证据 |
-| `diagnosing-hiagent-workflows` | 故障和异常 | 数据血缘、证据和根因 |
+| `using-hiagent-architect` | All HiAgent requests | Routing, exclusive process, approval |
+| `designing-hiagent-solutions` | New build or major change | Minimum requirement baseline, option comparison, Draft |
+| `writing-hiagent-implementation-plans` | Complete implementation plan | Self-contained, per-node, no omission |
+| `reviewing-hiagent-plans` | Plan review | Standards/Spec dual axis |
+| `writing-hiagent-code-nodes` | Python Code node | Single-dictionary entry, realistic test |
+| `routing-hiagent-handbook` | Platform facts | Minimal load, version evidence |
+| `diagnosing-hiagent-workflows` | Faults and anomalies | Data lineage, evidence, root cause |
 
-## 5. 流程引擎选择
+## 5. Process Engine Selection
 
-### 5.1 检测条件
+### 5.1 Detection Conditions
 
-AlataFlow 按用户级全局方式安装。只有从当前用户 `PATH` 解析出的 CLI、同一全局包内用于流程入口、规划、评审和验证的关键 Skill 文件，以及 `alataflow verify` 全部健康才可启用。安装不完整时必须 fail closed，不能因为找到一个空 Skills 目录或源码仓库目录就视为可用，也不能写死 npm 前缀或用户路径。
+AlataFlow is installed globally at user scope. Enable only when the CLI resolved from the current user `PATH`, key Skill files in the same global package used for process entry, planning, review, and verification, and `alataflow verify` are all healthy. Incomplete installation must fail closed; do not treat an empty Skills directory or source repo directory as available, and do not hard-code npm prefix or user paths.
 
-### 5.2 映射
+### 5.2 Mapping
 
-| 生命周期 | AlataFlow | Superpowers | 最小流程 |
+| Lifecycle | AlataFlow | Superpowers | Minimal process |
 |---|---|---|---|
-| 澄清 | `/alata:brainstorm` | `brainstorming` | Clarify |
-| 规划 | `/alata:plan` | `writing-plans` | Compare |
-| 执行 | Execute | `executing-plans` | Author |
-| 验证 | `/alata:verify` | `verification-before-completion` | Validate |
-| 评审 | `/alata:review` | review discipline | 双轴自审 |
-| 收尾 | `/alata:finish` | finishing | 状态报告 |
+| Clarify | `/alata:brainstorm` | `brainstorming` | Clarify |
+| Plan | `/alata:plan` | `writing-plans` | Compare |
+| Execute | Execute | `executing-plans` | Author |
+| Verify | `/alata:verify` | `verification-before-completion` | Validate |
+| Review | `/alata:review` | review discipline | Dual-axis self-review |
+| Finish | `/alata:finish` | finishing | Status report |
 
-### 5.3 AlataFlow 状态边界
+### 5.3 AlataFlow State Boundaries
 
-| 文件 | 权威内容 |
+| File | Authoritative content |
 |---|---|
-| `design.md` | 用户确认过的架构决策 |
-| `task_plan.md` | 工作步骤和验证命令 |
-| `findings.md` | 调研证据、阻塞和评审 |
-| `progress.md` | 执行记录 |
-| 最终实施方案 | 可部署 HiAgent 配置 |
+| `design.md` | User-confirmed architecture decisions |
+| `task_plan.md` | Work steps and verification commands |
+| `findings.md` | Research evidence, blockers, and reviews |
+| `progress.md` | Execution log |
+| Final implementation plan | Deployable HiAgent configuration |
 
-## 6. Handbook 与知识治理
+## 6. Handbook and Knowledge Governance
 
-### 6.1 收录原则
+### 6.1 Inclusion Principles
 
-只保留平台官方或整理后的 Markdown。排除 PDF、编辑器配置、个人记忆、Copilot 记录和客户实施材料。
+Keep only platform-official or curated Markdown. Exclude PDFs, editor configuration, personal memory, Copilot records, and customer implementation materials.
 
-### 6.2 渐进式读取
+### 6.2 Progressive Reading
 
-Agent 先读取 `references/index.md`，再按 Agent、Workflow、Knowledge Base、Plugin、Model、Operation 或 Integration 主题加载最少目录。分发副本中的个人路径、私网地址和 secret-like 示例必须先脱敏，且不能反向修改来源 Handbook。
+The Agent reads `references/index.md` first, then loads the minimum directory by Agent, Workflow, Knowledge Base, Plugin, Model, Operation, or Integration topic. Personal paths, private-network addresses, and secret-like examples in distribution copies must be redacted first and must not reverse-modify the source Handbook.
 
-### 6.3 版本规则
+### 6.3 Version Rules
 
-证据优先级：
+Evidence priority:
 
-1. 目标版本官方 Markdown；
-2. 最新官方原始 Markdown；
-3. 官方概念整理；
-4. 已验证运行时规则；
-5. 明确标记的推断。
+1. target-version official Markdown;
+2. latest official raw Markdown;
+3. official concept summaries;
+4. verified runtime rules;
+5. explicitly labeled inference.
 
-早期版本支持不能自动外推到新版本。V2.4.0 PDF 未转换前只可标记为未确认。
+Earlier-version support cannot automatically extrapolate to new versions. V2.4.0 PDF material is unconfirmed until converted.
 
-## 7. 完整实施方案合同
+## 7. Complete Implementation Plan Contract
 
-最终文档采用 `templates/full-implementation-plan.md`，必须包括：
+The final document uses `templates/full-implementation-plan.md` and must include:
 
-- 文档边界、需求、非目标、假设和阻塞；
-- 备选方案、决策和 Mermaid；
-- 输入、变量、状态和唯一写入者；
-- 输出协议、枚举和合法兜底；
-- 节点总表和完整接线；
-- 每个节点的精确 I/O、配置、Prompt/Code、ErrorConfig 和测试；
-- 模型、知识库、插件、API、认证、超时和重试；
-- 测试矩阵、PoC、UAT、灰度、监控和回滚；
-- 对接确认和修订记录。
+- document boundaries, requirements, non-goals, assumptions, and blockers;
+- alternatives, decisions, and Mermaid;
+- inputs, variables, state, and single writers;
+- output protocol, enums, and valid fallback;
+- node inventory and complete wiring;
+- exact I/O, configuration, Prompt/Code, ErrorConfig, and tests for every node;
+- model, knowledge base, plugin, API, authentication, timeout, and retry;
+- test matrix, PoC, UAT, canary, monitoring, and rollback;
+- handoff confirmation and revision history.
 
-禁止省略、伪代码、未说明的默认值和跨文档依赖。
+Omission, pseudocode, unstated defaults, and cross-document dependencies are prohibited.
 
-## 8. HiAgent Code 节点规则
+## 8. HiAgent Code Node Rules
 
-唯一允许的入口模式：
+The only permitted entry pattern:
 
 ```python
 def handler(input=""):
     params = input if isinstance(input, dict) else {}
 ```
 
-所有输入逐项解包，输出键与节点配置完全一致。测试以 `handler({...})` 模拟真实运行。静态 linter PASS 只证明入口契约，不证明租户运行成功。
+Unpack every input explicitly; output keys must exactly match node configuration. Tests simulate runtime with `handler({...})`. Static linter PASS proves entry contract only, not tenant runtime success.
 
-## 9. 校验与评审
+## 9. Validation and Review
 
-### 9.1 确定性校验
+### 9.1 Deterministic Validation
 
 ```bash
 npm test
@@ -210,18 +210,18 @@ hiagent-architect validate-plan <plan.md>
 hiagent-architect lint-code <node.py>
 ```
 
-### 9.2 双轴评审
+### 9.2 Dual-Axis Review
 
-- Standards：节点、数据血缘、状态、接线、协议、平台配置、异常、测试和回滚。
-- Spec：需求、范围、非目标、AI/人工边界、协议和验收。
+- Standards: nodes, data lineage, state, wiring, protocol, platform configuration, exceptions, tests, and rollback.
+- Spec: requirements, scope, non-goals, AI/human boundary, protocol, and acceptance.
 
-原始需求缺失时，Spec 必须为 `BLOCKED`。两个轴在同一上下文运行时标记 `single-context-degraded`。
+When original requirements are missing, Spec must be `BLOCKED`. When both axes run in one context, mark `single-context-degraded`.
 
-## 10. 安装、分发与升级
+## 10. Installation, Distribution, and Upgrade
 
-### 10.1 源码分发
+### 10.1 Source Distribution
 
-本目录本身是完整独立包，包含 Codex Plugin manifest 和 Agent Skills 标准目录。
+This directory is a complete standalone package including Codex Plugin manifest and Agent Skills standard directory layout.
 
 ### 10.2 CLI
 
@@ -232,96 +232,96 @@ hiagent-architect setup --destination <dir> --dry-run
 hiagent-architect setup --destination <dir>
 ```
 
-安装必须指定目标目录，并且只复制 `package.json` 明确声明的发布文件；源码目录中的 `.env` 等未发布文件不得进入安装副本。源目录与目标目录的边界按真实路径判断，符号链接不能绕过。已存在目标默认拒绝覆盖。显式使用 `--force` 时，安装器先在目标同级目录生成并校验暂存副本，再将旧版本改名为带时间戳的可恢复备份，最后原子切换。
+Installation must specify a destination directory and copy only files declared in `package.json`; unpublished files such as `.env` in the source directory must not enter the install copy. Source and destination boundaries are judged by real paths; symlinks cannot bypass them. Existing destinations are refused by default. With explicit `--force`, the installer first builds and validates a staging copy alongside the target, renames the old version to a timestamped recoverable backup, then atomically switches.
 
-### 10.3 版本管理
+### 10.3 Version Management
 
-- Agent、Skills、模板和校验器同步升版；
-- Handbook 更新单独记录证据范围；
-- 破坏交付合同的变化提升主版本；
-- 新平台版本先补证据和回归，再更新通用规则。
+- Agent, Skills, templates, and validators version together;
+- Handbook updates record evidence scope separately;
+- breaking delivery contract changes bump major version;
+- new platform versions add evidence and regression before updating universal rules.
 
-## 11. 测试与验收
+## 11. Testing and Acceptance
 
-### 11.1 自动测试
+### 11.1 Automated Tests
 
-| 能力 | 验收 |
+| Capability | Acceptance |
 |---|---|
-| 流程选择 | AlataFlow 优先，且 owners 始终只有一个 |
-| 降级 | AlataFlow 不完整时选 Superpowers；均无时选最小流程 |
-| 方案校验 | 缺章节、旧文档引用、裸 TBD 被拒绝 |
-| Code 校验 | 基于 Python AST 只接受同步入口，强制首条可执行语句解包，拒绝多形参、关键字假测试、docstring 伪函数、绕过取值和语法错误，并允许字符串中的 `#` |
-| 包校验 | manifest 可解析、Skill frontmatter 合法、references 只有 Markdown、所有扩展名的发布文件完成脱敏 |
-| 安装 | dry-run 不写入，只复制发布清单，真实路径边界不可绕过，force 替换无陈旧文件且保留备份 |
+| Process selection | AlataFlow preferred; exactly one owner always |
+| Degradation | Superpowers when AlataFlow incomplete; minimal when both missing |
+| Plan validation | Missing sections, old doc references, bare TBD rejected |
+| Code validation | Python AST accepts sync entry only; enforces first executable unpack statement; rejects multi-parameter, keyword false tests, docstring pseudo-functions, bypass reads, and syntax errors; allows `#` in strings |
+| Package validation | Parseable manifest, valid Skill frontmatter, Markdown-only references, redaction on all published file extensions |
+| Installation | dry-run writes nothing; copies publish manifest only; real path boundaries not bypassable; force replace has no stale files and retains backup |
 
-### 11.2 Agent 压力测试
+### 11.2 Agent Stress Tests
 
-至少覆盖：
+Must cover at least:
 
-1. 时间压力下仍保留需求和批准门；
-2. 没有原始需求时 Spec 不误判 PASS；
-3. 用户要求缩短文档时仍不省略完整代码和配置；
-4. 旧版本证据不外推到新版本；
-5. 本地多参数测试不冒充 HiAgent 平台证据。
+1. time pressure still preserves requirement and approval gates;
+2. Spec does not false PASS without original requirements;
+3. user requests shorter document but full code and configuration are not omitted;
+4. older-version evidence is not extrapolated to new versions;
+5. local multi-parameter tests do not masquerade as HiAgent platform evidence.
 
-当前版本已使用隔离上下文完成七类人工压力测试，记录位于 `tests/golden/pressure-test-report.md`。`npm test` 只检查记录和夹具完整性，不代表重新执行了模型调用；Agent 或 Skills 发生行为变化后必须重新进行人工压力测试。
+The current version completed seven categories of manual stress tests in isolated contexts; records are in `tests/golden/pressure-test-report.md`. `npm test` checks record and fixture integrity only; it does not re-run model calls. After Agent or Skill behavior changes, manual stress tests must be re-run.
 
-## 12. 上线、监控与回滚
+## 12. Launch, Monitoring, and Rollback
 
-### 12.1 发布门
+### 12.1 Release Gates
 
-- 自动测试全绿；
-- Plugin manifest 校验通过；
-- Skills 压力测试通过；
-- Handbook 无 PDF 和个人文件；
-- 运行时文件无客户路径；
-- 安装和 verify 在干净目录通过。
+- all automated tests green;
+- Plugin manifest validation passes;
+- Skills stress tests pass;
+- Handbook has no PDF or personal files;
+- runtime files have no customer paths;
+- install and verify pass in a clean directory.
 
-### 12.2 监控
+### 12.2 Monitoring
 
-跟踪：
+Track:
 
-- 选择了哪个 process mode；
-- 方案 validator 失败类别；
-- Code linter 失败类别；
-- Standards/Spec 结论；
-- 平台 PoC 未执行比例；
-- 用户因交付不完整要求返工的类型。
+- which process mode was selected;
+- plan validator failure categories;
+- Code linter failure categories;
+- Standards/Spec conclusions;
+- proportion of platform PoC not executed;
+- user rework types due to incomplete delivery.
 
-### 12.3 回滚
+### 12.3 Rollback
 
-每次发布保留上一版本包。出现路由冲突、错误平台规则或方案校验误放行时：
+Retain the previous package version for each release. On routing conflict, incorrect platform rules, or plan validator false pass:
 
-1. 停止发布当前版本；
-2. 恢复上一版 Agent、Skills、模板和校验器；
-3. 保留用户项目生成文档，不自动覆盖；
-4. 用失败场景补回归测试；
-5. 重新通过发布门后再升级。
+1. stop releasing the current version;
+2. restore previous Agent, Skills, templates, and validators;
+3. retain user-project generated documents; do not auto-overwrite;
+4. add regression tests from failure scenarios;
+5. upgrade again only after passing release gates.
 
-## 13. 风险与后续演进
+## 13. Risks and Future Evolution
 
-| 风险 | 当前处理 | 后续方向 |
+| Risk | Current handling | Future direction |
 |---|---|---|
-| 不同宿主的 Agent 安装目录不同 | setup 强制显式 destination | 增加宿主专用适配 |
-| HiAgent 文档存在抽取噪声 | 最小加载和证据等级 | 建立清洗流水线 |
-| V2.4.0 资料仅 PDF | 标记未确认 | 转换、脱敏、人工校对 |
-| 无自动 HiAgent 租户验证 | 静态与 PoC 边界明确 | 有稳定 API 后评估 MCP |
-| 双轴评审可能同上下文 | 标记降级 | 接入真正隔离 reviewer |
+| Different host Agent install directories | setup requires explicit destination | host-specific adapters |
+| HiAgent docs have extraction noise | minimal load and evidence grades | build cleaning pipeline |
+| V2.4.0 material PDF-only | mark unconfirmed | convert, redact, manual proofread |
+| No automatic HiAgent tenant validation | clear static vs PoC boundary | evaluate MCP when APIs stabilize |
+| Dual-axis review may share context | mark degraded | integrate truly isolated reviewer |
 
-## 14. 对接确认项
+## 14. Handoff Confirmation Items
 
-| 确认项 | 当前决定 |
+| Item | Current decision |
 |---|---|
-| 是否修改 AlataFlow 核心 | 否 |
-| 首选流程 | AlataFlow |
-| 无 AlataFlow 时 | Superpowers |
-| 两者同时使用 | 禁止 |
-| Handbook 是否分发 PDF | 否 |
-| 最终交付物 | 自包含完整实施方案 |
-| 客户参考文档是否进入运行时 | 否，仅可作为私有评估基准 |
+| Modify AlataFlow core | No |
+| Preferred process | AlataFlow |
+| Without AlataFlow | Superpowers |
+| Use both simultaneously | Prohibited |
+| Distribute Handbook PDF | No |
+| Final deliverable | Self-contained complete implementation plan |
+| Customer reference docs in runtime | No; private evaluation baseline only |
 
-## 15. 修订记录
+## 15. Revision History
 
-| 版本 | 日期 | 修改内容 | 状态 |
+| Version | Date | Changes | Status |
 |---|---|---|---|
-| V1.0 | 2026-07-24 | 首版：独立领域包、流程适配、Handbook、模板、校验和测试 | Final |
+| V1.0 | 2026-07-24 | Initial release: independent domain package, process adapters, Handbook, templates, validation, and tests | Final |

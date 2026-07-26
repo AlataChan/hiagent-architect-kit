@@ -1,30 +1,30 @@
-# Superpowers 备选适配契约
+# Superpowers Fallback Adapter Contract
 
-## 启用条件
+## Enable Conditions
 
-只有在 AlataFlow 未通过完整能力检测，且 Superpowers Skills 可发现时启用。启用后，当前任务的流程主控只能是 Superpowers。
+Enable only when AlataFlow fails full capability detection and Superpowers Skills are discoverable. Once enabled, Superpowers is the sole process owner for the current task.
 
-## 生命周期映射
+## Lifecycle Mapping
 
-| HiAgent 工作 | Superpowers Skill | HiAgent 领域产物 |
+| HiAgent work | Superpowers Skill | HiAgent domain artifact |
 |---|---|---|
-| 澄清与架构比较 | `superpowers:brainstorming` | Draft 设计和显式批准 |
-| 编写工作计划 | `superpowers:writing-plans` | 工作步骤和验证命令 |
-| 执行计划 | `superpowers:executing-plans` | 实施方案和辅助文件 |
-| 故障定位 | `superpowers:systematic-debugging` | 根因证据和回归方案 |
-| 完成前验证 | `superpowers:verification-before-completion` | 实际命令输出 |
-| 请求复审 | `superpowers:requesting-code-review` | 复审流程纪律 |
-| 收尾 | `superpowers:finishing-a-development-branch` | 交付状态 |
+| Clarify and compare architectures | `superpowers:brainstorming` | Draft design and explicit approval |
+| Write work plan | `superpowers:writing-plans` | Work steps and verification commands |
+| Execute plan | `superpowers:executing-plans` | Implementation plan and supporting files |
+| Fault localization | `superpowers:systematic-debugging` | Root-cause evidence and regression plan |
+| Pre-completion verification | `superpowers:verification-before-completion` | Actual command output |
+| Request review | `superpowers:requesting-code-review` | Review process discipline |
+| Finish | `superpowers:finishing-a-development-branch` | Delivery status |
 
-Superpowers 负责流程纪律，不能替代 HiAgent 领域 Skills。特别是完整方案结构、Code 节点入口、Handbook 证据和 Standards/Spec 检查仍由本包负责。
+Superpowers owns process discipline; it does not replace HiAgent domain Skills. Full plan structure, Code node entry contract, Handbook evidence, and Standards/Spec checks remain this package's responsibility.
 
-## 降级差异
+## Degradation Differences
 
-Superpowers 不使用 AlataFlow 的 `.alataflow/` 和 `.plans/` 单一状态脊柱。应在最终回复中说明当前 `process_mode=superpowers`，但不得降低交付完整性或证据要求。
+Superpowers does not use AlataFlow's `.alataflow/` and `.plans/` single state spine. State `process_mode=superpowers` in the final reply, but do not lower delivery completeness or evidence requirements.
 
-## 禁止
+## Prohibited
 
-- 因为 AlataFlow 不可用而同时调用两套流程；
-- 把通用代码计划当作最终 HiAgent 实施方案；
-- 用代码评审代替 HiAgent 平台评审；
-- 跳过用户看到 Draft 后的明确批准。
+- invoking both process systems because AlataFlow is unavailable;
+- treating a generic code plan as the final HiAgent implementation plan;
+- substituting code review for HiAgent platform review;
+- skipping explicit approval after the user has seen the Draft.

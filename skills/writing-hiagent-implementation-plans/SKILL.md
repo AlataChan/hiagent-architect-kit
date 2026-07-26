@@ -31,10 +31,10 @@ Every node section must name type, purpose, upstream/downstream, exact inputs wi
 
 Do not use:
 
-- “同旧版 / 同上 / 参考现有文档”;
-- excerpts, ellipses, pseudocode, or “核心部分”;
-- unspecified platform defaults or “按需配置”;
-- “后续补充” unless written as `TBD（阻塞）` with owner, impact, and unblock condition;
+- "same as previous version / same as above / refer to existing documentation";
+- excerpts, ellipses, pseudocode, or "core sections only";
+- unspecified platform defaults or "configure as needed";
+- "to be added later" unless written as `TBD (blocking)` with owner, impact, and unblock condition;
 - claims that a platform PoC, deployment, or UAT passed without evidence.
 
 If a required fact is unknown, preserve the section and mark the exact field blocked. Never invent certainty.

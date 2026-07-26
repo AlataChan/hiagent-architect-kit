@@ -7,7 +7,7 @@ description: Use when an existing HiAgent design, Chatflow specification, implem
 
 ## Core Principle
 
-Review two independent questions: can HiAgent implement it, and does it implement the agreed requirement? Do not hide either behind “总体合理”.
+Review two independent questions: can HiAgent implement it, and does it implement the agreed requirement? Do not hide either behind "generally reasonable."
 
 ## Required Packet
 
@@ -43,5 +43,5 @@ Use separate reviewers or isolated packets when available. If both axes run in o
 
 - Standards PASS does not compensate for Spec BLOCKED.
 - A complete-looking document does not prove platform execution.
-- “具体实施时确认” is a blocker when it affects topology, contract, or acceptance.
+- "Confirm during implementation" is a blocker when it affects topology, contract, or acceptance.
 - Re-run both affected checks after a fix; do not carry forward a stale PASS.

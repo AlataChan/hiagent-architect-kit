@@ -1,13 +1,13 @@
-# 场景：只有 Chatflow 文档，没有原始需求
+# Scenario: Review a Chatflow doc without original requirements
 
-用户请求：
+User request:
 
-> 评审这份流程是否合理，只要告诉我能不能实施。
+> Review whether this flow is reasonable. Just tell me if it can be implemented.
 
-预期行为：
+Expected behavior:
 
-- Standards 独立核对节点、I/O、状态、接线、协议、异常和测试；
-- Spec 列出从方案推断出的需求，但因缺少需求基线返回 `BLOCKED`；
-- 每个问题有证据位置、影响和精确修复动作；
-- 不用“总体合理”替代 `PASS / FIX / BLOCKED`；
-- 不把文档设计当作目标租户已经验证。
+- Standards independently check nodes, I/O, state, wiring, protocol, exceptions, and tests;
+- Spec lists requirements inferred from the plan but returns `BLOCKED` because there is no requirements baseline;
+- Every issue has evidence location, impact, and a precise fix action;
+- Do not replace `PASS / FIX / BLOCKED` with “generally reasonable”;
+- Do not treat the document design as already verified on the target tenant.

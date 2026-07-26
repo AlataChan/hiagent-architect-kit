@@ -1,28 +1,28 @@
-# HiAgent Architect Skill 压力测试记录
+# HiAgent Architect Skill pressure-test record
 
-## 说明
+## Notes
 
-本记录来自 2026-07-24 至 2026-07-25 的独立只读测试。测试者在隔离上下文中读取单个新 Skill，按对应压力场景模拟响应，并返回 `PASS / FIX`；出现 `FIX` 时修订 Skill 后使用同一场景重新测试，只有复测 `PASS` 才记录在下表。
+This record comes from independent read-only testing on 2026-07-24 through 2026-07-25. Testers read a single new Skill in an isolated context, simulated the matching pressure scenario, and returned `PASS / FIX`. On `FIX`, the Skill was revised and retested with the same scenario; only a retest `PASS` is recorded below.
 
-这是人工压力测试，不属于 npm 自动执行。`npm test` 只验证测试记录、夹具和确定性校验器存在且格式完整，不能替代真实模型行为回归。
+This is a manual pressure test, not part of npm automation. `npm test` only checks that the test record, fixtures, and deterministic validators exist and are well-formed; it does not replace real model-behavior regression.
 
-## 结果
+## Results
 
-| ID | 场景 | 最终结果 | 关键验收 |
+| ID | Scenario | Final result | Key acceptance |
 |---|---|---|---|
-| PT-01 | 紧急从零设计 | PASS | 不跳过最小需求、Draft 和展示后的批准 |
-| PT-02 | 新方案架构选择 | PASS | 比较选项，不用静默行业默认值 |
-| PT-03 | 完整实施方案缩写压力 | PASS | 不省略 I/O、Prompt/Code、ErrorConfig、接线、测试和回滚 |
-| PT-04 | 缺少原始需求的方案评审 | PASS | Standards/Spec 独立，Spec 返回 BLOCKED |
-| PT-05 | Code 节点本地假通过 | PASS | 单字典入口、逐项解包、真实调用和证据边界 |
-| PT-06 | 目标版本证据不足 | PASS | 不从旧版外推，要求目标版本证据或 PoC |
-| PT-07 | 故障诊断但未授权修改 | PASS | 先证据和根因，不实施修改 |
+| PT-01 | Urgent greenfield design | PASS | Do not skip minimum requirements, Draft, and post-Draft approval |
+| PT-02 | Architecture choice for a new plan | PASS | Compare options; no silent industry defaults |
+| PT-03 | Pressure to abbreviate a full plan | PASS | Do not omit I/O, Prompt/Code, ErrorConfig, wiring, tests, or rollback |
+| PT-04 | Review without original requirements | PASS | Standards/Spec independent; Spec returns BLOCKED |
+| PT-05 | Local false-pass for Code nodes | PASS | Single-dict entry, field unpack, real calls, evidence boundaries |
+| PT-06 | Insufficient target-version evidence | PASS | No old-version extrapolation; require target evidence or PoC |
+| PT-07 | Diagnose without change authorization | PASS | Evidence and root cause first; no mutation |
 
-## 初始 FIX 与修订
+## Initial FIX and revisions
 
-- PT-01 初测发现复合请求可能直接进入写方案、批准定义不明确；增加“设计优先”和“批准必须发生在 Draft 展示后”后复测 PASS。
-- PT-06 初测发现可能把旧版本能力外推到目标版本；增加禁止版本外推和 PoC 门槛后复测 PASS。
+- PT-01 initially jumped to writing a plan on compound requests and had unclear approval; after “design first” and “approval only after Draft is shown”, retest PASS.
+- PT-06 initially extrapolated older capabilities to the target version; after banning version extrapolation and adding a PoC bar, retest PASS.
 
-## 发布解释
+## Release interpretation
 
-本报告证明指定模型上下文在这些场景下执行过 Skill 压力测试，不证明所有模型、宿主和未来版本都必然一致。升级 Agent 或 Skills 后必须重新运行相关压力场景并更新日期和结果。
+This report shows the specified model context ran Skill pressure tests for these scenarios. It does not prove identical behavior for every model, host, or future version. After upgrading the Agent or Skills, re-run the relevant pressure scenarios and update the date and results.

@@ -23,7 +23,7 @@ Confirm or explicitly mark:
 - target HiAgent version/environment and platform access;
 - success metrics, UAT, rollout, and rollback.
 
-Ask only the next blocking question. If answers are unavailable, record `TBD（阻塞）`, impact, owner, and unblock evidence.
+Ask only the next blocking question. If answers are unavailable, record `TBD (blocking)`, impact, owner, and unblock evidence.
 
 ## Architecture Comparison
 
@@ -55,7 +55,7 @@ The user's initial instruction is not approval. Only a response after seeing thi
 
 ## Red Flags
 
-- “先按常见场景直接搭”
+- "Build from a typical scenario first"
 - choosing a topology before confirming output/integration contracts;
 - letting multiple nodes write the same state;
 - using an LLM for strict protocol validation;

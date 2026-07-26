@@ -1,151 +1,151 @@
-# `<项目名称>` HiAgent 完整实施方案
+# `<project name>` HiAgent Full Implementation Plan
 
-> 本文档是该版本的实施权威。实施人员应能仅凭本文档完成配置；不得依赖未随文提供的旧版方案。
+> This document is the implementation authority for this version. Implementers must be able to configure from this document alone; do not rely on older plans not included here.
 
-## 1. 文档信息与权威边界
+## 1. Document information and authority
 
-| 项目 | 内容 |
+| Item | Content |
 |---|---|
-| 文档版本 | V1.0 |
-| 文档状态 | Draft / Final / Blocked |
-| 目标 HiAgent 版本 | TBD（阻塞）：负责人；影响；解除条件 |
-| 适用环境 | 开发 / 测试 / 生产 |
-| 需求负责人 | `<姓名或角色>` |
-| 技术负责人 | `<姓名或角色>` |
-| 最后更新 | `<YYYY-MM-DD>` |
+| Document version | V1.0 |
+| Document status | Draft / Final / Blocked |
+| Target HiAgent version | TBD (blocking): Owner; Impact; Unblock condition |
+| Environments | Dev / Test / Prod |
+| Requirements owner | `<name or role>` |
+| Technical owner | `<name or role>` |
+| Last updated | `<YYYY-MM-DD>` |
 
-说明本文档覆盖什么、不覆盖什么，以及与需求、API 协议和平台导出包的权威关系。
+State what this document covers, what it does not cover, and how it relates to requirements, API contracts, and platform export packages.
 
-## 2. 需求、范围与非目标
+## 2. Requirements, scope, and non-goals
 
-### 2.1 业务目标与成功标准
+### 2.1 Business goals and success criteria
 
-### 2.2 用户、渠道、语言与场景
+### 2.2 Users, channels, languages, and scenarios
 
-### 2.3 AI 与人工边界
+### 2.3 AI vs human boundaries
 
-### 2.4 范围内
+### 2.4 In scope
 
-### 2.5 非目标
+### 2.5 Non-goals
 
-### 2.6 假设、依赖与阻塞项
+### 2.6 Assumptions, dependencies, and blockers
 
-| 项目 | 状态 | 负责人 | 影响 | 解除条件 |
+| Item | Status | Owner | Impact | Unblock condition |
 |---|---|---|---|---|
-| `<事项>` | 已确认 / TBD（阻塞） | `<角色>` | `<影响>` | `<证据>` |
+| `<item>` | Confirmed / TBD (blocking) | `<role>` | `<impact>` | `<evidence>` |
 
-## 3. 架构设计与决策
+## 3. Architecture design and decisions
 
-### 3.1 备选方案与取舍
+### 3.1 Options and trade-offs
 
-| 方案 | 优点 | 缺点 | 平台风险 | 结论 |
+| Option | Pros | Cons | Platform risk | Decision |
 |---|---|---|---|---|
 | A |  |  |  |  |
 | B |  |  |  |  |
 
-### 3.2 最终决策
+### 3.2 Final decision
 
-### 3.3 总体架构
+### 3.3 Overall architecture
 
 ```mermaid
 flowchart LR
-    start[开始] --> router{路由}
-    router -->|业务路径| service[业务处理]
-    router -->|兜底| fallback[兜底]
-    service --> endNode[结束]
+    start[Start] --> router{Router}
+    router -->|business path| service[Business handling]
+    router -->|fallback| fallback[Fallback]
+    service --> endNode[End]
     fallback --> endNode
 ```
 
-### 3.4 关键设计原则
+### 3.4 Key design principles
 
-## 4. 输入、变量与状态
+## 4. Inputs, variables, and state
 
-### 4.1 运行时输入
+### 4.1 Runtime inputs
 
-| 字段 | 来源 | 类型 | 必填 | 默认值 | 校验 | 消费节点 |
+| Field | Source | Type | Required | Default | Validation | Consumer nodes |
 |---|---|---|---|---|---|---|
-| `query` | 开始节点 | String | 是 | `""` | 非空 | `preprocess` |
+| `query` | Start node | String | Yes | `""` | Non-empty | `preprocess` |
 
-### 4.2 变量所有权
+### 4.2 Variable ownership
 
-| 变量 | 作用域 | 初始化者 | 唯一写入者 | 读取者 | 清理条件 | 兼容策略 |
+| Variable | Scope | Initializer | Sole writer | Readers | Clear condition | Compatibility |
 |---|---|---|---|---|---|---|
-| `<state>` | 会话 / 所有会话 | `<节点>` | `<节点>` | `<节点>` | `<条件>` | `<策略>` |
+| `<state>` | Session / all sessions | `<node>` | `<node>` | `<node>` | `<condition>` | `<policy>` |
 
-固定技术参数优先放在 Code 常量中。只有跨轮状态或确需运营实时调整的值才使用用户变量。
+Prefer fixed technical parameters as Code constants. Use user variables only for cross-turn state or values that operations must adjust live.
 
-## 5. 输出协议与枚举
+## 5. Output protocol and enums
 
-### 5.1 字段顺序与类型
+### 5.1 Field order and types
 
-| 顺序 | 字段 | 类型 | 必填 | 枚举/约束 | 说明 |
+| Order | Field | Type | Required | Enum/constraints | Notes |
 |---:|---|---|---|---|---|
-| 1 | `action` | String | 是 | `<枚举>` |  |
-| 2 | `answer` | String | 是 | 非空 |  |
+| 1 | `action` | String | Yes | `<enum>` |  |
+| 2 | `answer` | String | Yes | Non-empty |  |
 
-### 5.2 合法示例
+### 5.2 Valid examples
 
 ```json
 {
   "action": "answer",
-  "answer": "示例回答"
+  "answer": "Example answer"
 }
 ```
 
-### 5.3 失败兜底
+### 5.3 Failure fallback
 
-给出完整、合法、可被下游消费的 DefaultOutput。
+Provide a complete, valid DefaultOutput that downstream can consume.
 
-## 6. Chatflow 节点总表
+## 6. Chatflow Node inventory
 
-| 节点 | 类型 | 职责 | 上游 | 下游 | 失败路径 |
+| Node | Type | Responsibility | Upstream | Downstream | Failure path |
 |---|---|---|---|---|---|
-| `start` | 开始 | 接收输入 | - | `preprocess` | - |
-| `end` | 结束 | 输出协议 | `<所有终态>` | - | - |
+| `start` | Start | Accept input | - | `preprocess` | - |
+| `end` | End | Emit protocol | `<all terminals>` | - | - |
 
-### 6.1 主接线表
+### 6.1 Main wiring table
 
-| 上游节点 | 输出/条件 | 下游节点 | 顺序 | else | Depends/备注 |
+| Upstream | Output/condition | Downstream | Order | else | Depends/notes |
 |---|---|---|---:|---|---|
-| `<节点>` | `<字段/条件>` | `<节点>` | 1 | 是/否 | `<依赖>` |
+| `<node>` | `<field/condition>` | `<node>` | 1 | Yes/No | `<dependency>` |
 
-## 7. 节点详细配置
+## 7. Node detailed configuration
 
-> 为节点总表中的每一个节点复制一份本节，不得只写“同上”。
+> Duplicate this section for every node in the inventory. Do not write "same as above".
 
 ### 7.n `<node_name>`
 
-#### 基本配置
+#### Basic config
 
-| 项目 | 值 |
+| Item | Value |
 |---|---|
-| 节点类型 |  |
-| 职责 |  |
-| 使用理由 |  |
-| 上游 |  |
-| 下游 |  |
-| 模型及参数 | 不适用时写“不适用” |
-| 超时 / 重试 | 写出具体值 |
+| Node type |  |
+| Responsibility |  |
+| Rationale |  |
+| Upstream |  |
+| Downstream |  |
+| Model and params | Write N/A when unused |
+| Timeout / retry | Concrete values |
 
-#### 输入
+#### Inputs
 
-| 参数 | 来源字段 | 类型 | 必填 | 默认值 | 空值/异常处理 |
+| Parameter | Source field | Type | Required | Default | Empty/error handling |
 |---|---|---|---|---|---|
 |  |  |  |  |  |  |
 
-#### 输出
+#### Outputs
 
-| 字段 | 类型 | 消费者 | 约束 | 示例 |
+| Field | Type | Consumer | Constraints | Example |
 |---|---|---|---|---|
 |  |  |  |  |  |
 
-#### 完整 Prompt
+#### Full Prompt
 
-不使用 LLM 时明确写“不适用”；使用时提供可直接粘贴的完整内容。
+If no LLM is used, write N/A explicitly; otherwise provide paste-ready full content.
 
-#### 完整 Code
+#### Full Code
 
-不使用 Code 时明确写“不适用”；使用时提供完整代码。Python 入口必须为：
+If no Code is used, write N/A explicitly; otherwise provide full code. Python entry must be:
 
 ```python
 def handler(input=""):
@@ -154,76 +154,76 @@ def handler(input=""):
     return {"answer": query}
 ```
 
-#### Selector / 接线
+#### Selector / wiring
 
-写明条件顺序、完整表达式、else 和 End/Depends。
+Document condition order, full expressions, else, and End/Depends.
 
-#### ErrorConfig 与 DefaultOutput
+#### ErrorConfig and DefaultOutput
 
-写明异常忽略、错误字段、合法默认输出和下游行为。
+Document exception ignore, error fields, valid default output, and downstream behavior.
 
-#### 节点测试
+#### Node tests
 
-| 用例 | 输入/前置状态 | 预期输出 | 判定标准 |
+| Case | Input/preconditions | Expected output | Pass criteria |
 |---|---|---|---|
-| 正常 |  |  |  |
-| 异常 |  |  |  |
+| Happy path |  |  |  |
+| Error path |  |  |  |
 
-## 8. 异常处理与默认输出
+## 8. Exception handling and default outputs
 
-| 故障点 | 检测方式 | 重试 | 降级/转人工 | DefaultOutput | 观测字段 |
+| Failure point | Detection | Retry | Degrade/handoff | DefaultOutput | Observability fields |
 |---|---|---:|---|---|---|
 |  |  |  |  |  |  |
 
-说明 ErrorConfig、超时、鉴权失败、插件错误、知识无召回、模型非法输出和状态损坏。
+Cover ErrorConfig, timeouts, auth failures, plugin errors, empty KB recall, illegal model output, and state corruption.
 
-## 9. 测试与验收
+## 9. Testing and acceptance
 
-### 9.1 静态校验
+### 9.1 Static validation
 
 ```bash
 hiagent-architect validate-plan <plan.md>
 hiagent-architect lint-code <node.py>
 ```
 
-### 9.2 路径测试矩阵
+### 9.2 Path test matrix
 
-| ID | 输入 | 前置状态 | 预期节点路径 | 预期输出 | 判定标准 |
+| ID | Input | Preconditions | Expected node path | Expected output | Pass criteria |
 |---|---|---|---|---|---|
 | T001 |  |  |  |  |  |
 
-必须覆盖正常、异常、边界、协议非法值、状态恢复和回归。
+Must cover happy, error, boundary, illegal protocol values, state recovery, and regression.
 
-### 9.3 平台 PoC
+### 9.3 Platform PoC
 
-| PoC | 环境 | 操作 | 预期 | 实际证据 | 状态 |
+| PoC | Environment | Steps | Expected | Actual evidence | Status |
 |---|---|---|---|---|---|
-|  |  |  |  |  | 未执行 / PASS / FAIL |
+|  |  |  |  |  | Not run / PASS / FAIL |
 
-### 9.4 UAT 与 Go/No-Go
+### 9.4 UAT and Go/No-Go
 
-## 10. 上线、监控与回滚
+## 10. Release, monitoring, and rollback
 
-### 10.1 发布前备份
+### 10.1 Pre-release backups
 
-### 10.2 灰度范围与观察窗口
+### 10.2 Canary scope and observation window
 
-### 10.3 监控指标和告警阈值
+### 10.3 Metrics and alert thresholds
 
-### 10.4 回滚触发条件
+### 10.4 Rollback triggers
 
-### 10.5 回滚步骤与恢复验证
+### 10.5 Rollback steps and recovery verification
 
-必须写明备份对象、操作顺序、状态兼容和回滚后回归测试。
+Document backup objects, operation order, state compatibility, and post-rollback regression tests.
 
-## 11. 对接确认项
+## 11. Integration checklist
 
-| 确认项 | 负责人 | 截止 | 证据 | 状态 |
+| Item | Owner | Due | Evidence | Status |
 |---|---|---|---|---|
 |  |  |  |  |  |
 
-## 12. 修订记录
+## 12. Revision history
 
-| 版本 | 日期 | 修改内容 | 修改人 | 审批状态 |
+| Version | Date | Changes | Author | Approval |
 |---|---|---|---|---|
-| V1.0 |  | 首版 |  | Draft |
+| V1.0 |  | Initial |  | Draft |

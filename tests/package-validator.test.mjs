@@ -29,7 +29,7 @@ test("rejects machine-specific absolute paths in executable runtime files", () =
 
     const result = validatePackage(copy);
     assert.equal(result.valid, false);
-    assert.match(result.errors.join("\n"), /发布文件包含/);
+    assert.match(result.errors.join("\n"), /Published file contains/);
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }
@@ -51,7 +51,7 @@ test("rejects personal paths, private hosts, and secret-like values in reference
 
     const result = validatePackage(copy);
     assert.equal(result.valid, false);
-    assert.match(result.errors.join("\n"), /references.*脱敏/);
+    assert.match(result.errors.join("\n"), /references still contains sensitive/);
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }
@@ -69,7 +69,7 @@ test("rejects an invalid plugin manifest", () => {
 
     const result = validatePackage(copy);
     assert.equal(result.valid, false);
-    assert.match(result.errors.join("\n"), /plugin\.json 不是有效 JSON/);
+    assert.match(result.errors.join("\n"), /plugin\.json is not valid JSON/);
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }
@@ -87,7 +87,7 @@ test("rejects a plugin manifest version that differs from package.json", () => {
 
     const result = validatePackage(copy);
     assert.equal(result.valid, false);
-    assert.match(result.errors.join("\n"), /package\.json 一致/);
+    assert.match(result.errors.join("\n"), /must match package\.json/);
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }
@@ -105,7 +105,7 @@ test("rejects a Skill without valid frontmatter", () => {
 
     const result = validatePackage(copy);
     assert.equal(result.valid, false);
-    assert.match(result.errors.join("\n"), /缺少 YAML frontmatter/);
+    assert.match(result.errors.join("\n"), /missing YAML frontmatter/);
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }
@@ -140,7 +140,7 @@ test("rejects symbolic links in the published file set", () => {
 
     const result = validatePackage(copy);
     assert.equal(result.valid, false);
-    assert.match(result.errors.join("\n"), /发布文件不允许符号链接/);
+    assert.match(result.errors.join("\n"), /must not be symlinks/);
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }

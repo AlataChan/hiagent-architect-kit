@@ -25,7 +25,7 @@ def handler(query="", card_state=""):
 
   const result = lintHiAgentPython(source);
   assert.equal(result.valid, false);
-  assert.match(result.errors.join("\n"), /单参数/);
+  assert.match(result.errors.join("\n"), /single-parameter/);
 });
 
 test("rejects keyword-style tests that can create false confidence", () => {
@@ -51,7 +51,7 @@ def handler(input=""):
 
   const result = lintHiAgentPython(source);
   assert.equal(result.valid, false);
-  assert.match(result.errors.join("\n"), /逐项解包/);
+  assert.match(result.errors.join("\n"), /params\.get/);
 });
 
 test("rejects direct indexing and params.get without an explicit default", () => {
@@ -73,7 +73,7 @@ def handler(input=""):
   assert.equal(directResult.valid, false);
   assert.match(directResult.errors.join("\n"), /params\.get/);
   assert.equal(defaultResult.valid, false);
-  assert.match(defaultResult.errors.join("\n"), /默认值/);
+  assert.match(defaultResult.errors.join("\n"), /explicit default/);
 });
 
 test("allows a no-input node that returns a fixed contract", () => {
@@ -105,9 +105,9 @@ def handler(input=""):
   const inputResult = lintHiAgentPython(inputGet);
   const aliasResult = lintHiAgentPython(aliasRead);
   assert.equal(inputResult.valid, false);
-  assert.match(inputResult.errors.join("\n"), /只允许.*params\.get/);
+  assert.match(inputResult.errors.join("\n"), /only be read via params\.get/);
   assert.equal(aliasResult.valid, false);
-  assert.match(aliasResult.errors.join("\n"), /只允许.*params\.get/);
+  assert.match(aliasResult.errors.join("\n"), /only be read via params\.get/);
 });
 
 test("rejects a required-unpack expression that exists only in a comment", () => {
@@ -119,7 +119,7 @@ def handler(input=""):
 
   const result = lintHiAgentPython(source);
   assert.equal(result.valid, false);
-  assert.match(result.errors.join("\n"), /必须先使用 params/);
+  assert.match(result.errors.join("\n"), /must first unpack with params/);
 });
 
 test("rejects invalid Python syntax", () => {
@@ -131,7 +131,7 @@ def handler(input=""):
 
   const result = lintHiAgentPython(source);
   assert.equal(result.valid, false);
-  assert.match(result.errors.join("\n"), /Python 语法/);
+  assert.match(result.errors.join("\n"), /Invalid Python syntax/);
 });
 
 test("ignores forbidden-looking patterns inside comments", () => {
@@ -158,7 +158,7 @@ def handler(input=""):
 
   const result = lintHiAgentPython(source);
   assert.equal(result.valid, false);
-  assert.match(result.errors.join("\n"), /缺少 HiAgent 入口函数/);
+  assert.match(result.errors.join("\n"), /Missing HiAgent entry function/);
 });
 
 test("allows hash characters inside Python string defaults", () => {
@@ -183,7 +183,7 @@ def handler(input=""):
 
   const result = lintHiAgentPython(source);
   assert.equal(result.valid, false);
-  assert.match(result.errors.join("\n"), /必须先使用 params/);
+  assert.match(result.errors.join("\n"), /must first unpack with params/);
 });
 
 test("rejects an async handler entry point", () => {
@@ -195,7 +195,7 @@ async def handler(input=""):
 
   const result = lintHiAgentPython(source);
   assert.equal(result.valid, false);
-  assert.match(result.errors.join("\n"), /缺少 HiAgent 入口函数/);
+  assert.match(result.errors.join("\n"), /Missing HiAgent entry function/);
 });
 
 test("allows a function docstring before the required unpack", () => {

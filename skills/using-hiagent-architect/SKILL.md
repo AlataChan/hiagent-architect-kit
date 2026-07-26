@@ -36,8 +36,8 @@ Never mix AlataFlow and Superpowers in one task.
 - Ask only the minimum blocking questions, preferably one at a time. If the user declines, preserve explicit assumptions and keep the result Draft.
 - Before approval, architecture output remains `Status: Draft`.
 - A Draft cannot receive final Spec `PASS` or be called complete, deployable, or ready to build.
-- A request for “完整、可直接搭建” forbids excerpts, pseudocode, omitted configuration, and references to older plans.
-- Unknown facts use `TBD（阻塞）` with owner, impact, and unblock condition.
+- A request for a "complete, directly buildable" plan forbids excerpts, pseudocode, omitted configuration, and references to older plans.
+- Unknown facts use `TBD (blocking)` with owner, impact, and unblock condition.
 - Never claim platform deployment, PoC, or UAT without execution evidence.
 
 ## Artifact Ownership

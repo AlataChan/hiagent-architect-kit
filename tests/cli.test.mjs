@@ -89,7 +89,7 @@ test("setup refuses to copy the package onto or inside its source", () => {
   );
 
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /源目录/);
+  assert.match(result.stderr, /source directory/);
 });
 
 test("setup --force replaces atomically and retains a recoverable backup", () => {
@@ -178,7 +178,7 @@ test("setup rejects a destination symlink that resolves to the source", () => {
     );
 
     assert.equal(result.status, 1);
-    assert.match(result.stderr, /源目录/);
+    assert.match(result.stderr, /source directory/);
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }
@@ -198,5 +198,5 @@ test("setup rejects a missing destination value instead of treating an option as
   );
 
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /必须显式提供 --destination/);
+  assert.match(result.stderr, /explicit --destination/);
 });

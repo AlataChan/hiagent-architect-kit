@@ -1,27 +1,27 @@
-# HiAgent References 路由索引
+# HiAgent References Routing Index
 
-## 优先读取
+## Read First
 
-1. `platform-version-matrix.md`：确认版本证据范围。
-2. `hiagent-runtime-rules.md`：确认已验证运行时规则。
-3. 下表中与当前问题直接相关的 Handbook 文件夹。
+1. `platform-version-matrix.md`: confirm version evidence scope.
+2. `hiagent-runtime-rules.md`: confirm verified runtime rules.
+3. The Handbook folder in the table below that directly matches the current question.
 
-| 问题 | 目录 |
+| Question | Directory |
 |---|---|
-| 平台是什么、如何开始 | `hiagent-handbook/raw/overview/` |
-| Agent 创建、管理和 API | `hiagent-handbook/raw/agent/` |
-| 工作流、节点和异常 | `hiagent-handbook/raw/workflow/` |
-| 知识库、上传和接口 | `hiagent-handbook/raw/knowledge-base/` |
-| 插件、数据库、提示词 | `hiagent-handbook/raw/plugin/` |
-| 模型管理和体验 | `hiagent-handbook/raw/model/` |
-| 发布、审批、组织、审计 | `hiagent-handbook/raw/operation/` |
-| 渠道、认证、部署、回调 | `hiagent-handbook/raw/integration/` |
-| 概念导航 | `hiagent-handbook/wiki/concepts/` |
+| What the platform is and how to start | `hiagent-handbook/raw/overview/` |
+| Agent creation, management, and APIs | `hiagent-handbook/raw/agent/` |
+| Workflow, nodes, and exceptions | `hiagent-handbook/raw/workflow/` |
+| Knowledge base, upload, and APIs | `hiagent-handbook/raw/knowledge-base/` |
+| Plugins, databases, and prompts | `hiagent-handbook/raw/plugin/` |
+| Model management and experience | `hiagent-handbook/raw/model/` |
+| Publishing, approval, organization, audit | `hiagent-handbook/raw/operation/` |
+| Channels, authentication, deployment, callbacks | `hiagent-handbook/raw/integration/` |
+| Concept navigation | `hiagent-handbook/wiki/concepts/` |
 
-## 使用规则
+## Usage Rules
 
-- 先查问题对应的单个目录，不默认读取全部 Handbook。
-- 原始 Markdown 可能含页面抽取噪声；引用前核对上下文。
-- 文件名中的版本范围优先于推测。
-- 版本不匹配时说明证据范围并提出 PoC。
-- 对外实施方案只写文档标题或包内相对路径，不暴露源机器路径。
+- Look up the single directory for the question; do not read the entire Handbook by default.
+- Raw Markdown may contain page-extraction noise; verify context before citing.
+- Version ranges in filenames take precedence over inference.
+- When versions do not match, state evidence scope and propose PoC.
+- In external implementation plans, cite document titles or package-relative paths only; do not expose source-machine paths.

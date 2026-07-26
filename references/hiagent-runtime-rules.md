@@ -1,12 +1,12 @@
-# HiAgent 已验证运行时规则
+# HiAgent Verified Runtime Rules
 
-> 本文件记录官方 Markdown 可能未明确说明、但已经通过目标环境运行验证的规则。使用时必须核对适用版本；不能自动外推到所有未来版本。
+> This file records rules that official Markdown may not state explicitly but have been verified on target environments. Always check applicable version; do not automatically extrapolate to all future versions.
 
-## Python Code 节点传参
+## Python Code Node Parameter Passing
 
-HiAgent 会把节点配置的全部输入参数合并为一个字典，并只传给 `handler` 的第一个参数。
+HiAgent merges all configured node input parameters into one dictionary and passes it only to the first parameter of `handler`.
 
-必须使用：
+Required pattern:
 
 ```python
 def handler(input=""):
@@ -15,30 +15,30 @@ def handler(input=""):
     return {"answer": query}
 ```
 
-禁止：
+Prohibited:
 
 ```python
 def handler(query="", card_state=""):
     return {"answer": query}
 ```
 
-后一种写法中，除第一个形参外的参数可能保持默认值，造成平台已经绑定、代码却读到空值。
+In the latter pattern, parameters after the first formal parameter may remain at default values, causing the platform to have bound inputs while the code reads empty values.
 
-真实测试方式：
+Real test pattern:
 
 ```python
 result = handler({"query": "hello", "card_state": "{}"})
 ```
 
-禁止使用 `handler(query="hello", card_state="{}")` 作为平台兼容性证据。
+Do not use `handler(query="hello", card_state="{}")` as platform compatibility evidence.
 
-## 证据等级
+## Evidence Grades
 
-| 等级 | 含义 | 可作何种声明 |
+| Grade | Meaning | What you may claim |
 |---|---|---|
-| D | 目标版本官方文档 | 可声明文档支持 |
-| R | 目标环境运行验证 | 可声明该环境已验证 |
-| E | 早期版本或相邻证据 | 只能说明证据范围 |
-| I | 推断 | 必须标记待 PoC |
+| D | Target-version official documentation | Documented support |
+| R | Target-environment runtime verification | Verified on that environment |
+| E | Earlier-version or adjacent evidence | Evidence scope only |
+| I | Inference | Must be marked pending PoC |
 
-文档支持不等于租户配置已经验证；单次运行验证也不等于所有版本普遍支持。
+Documented support does not mean tenant configuration is verified; a single runtime verification does not mean universal support across all versions.

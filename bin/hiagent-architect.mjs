@@ -83,7 +83,7 @@ function runVerify(args) {
 function runValidatePlan(args) {
   const file = args.find((arg) => !arg.startsWith("-"));
   if (!file) {
-    fail(["validate-plan 需要 Markdown 文件路径。"]);
+    fail(["validate-plan requires a Markdown file path."]);
     return;
   }
   const result = validatePlanText(readFileSync(path.resolve(file), "utf8"));
@@ -98,7 +98,7 @@ function runValidatePlan(args) {
 function runLintCode(args) {
   const file = args.find((arg) => !arg.startsWith("-"));
   if (!file) {
-    fail(["lint-code 需要 Python 文件路径。"]);
+    fail(["lint-code requires a Python file path."]);
     return;
   }
   const result = lintHiAgentPython(readFileSync(path.resolve(file), "utf8"));
@@ -112,7 +112,9 @@ function runLintCode(args) {
 function runSetup(args) {
   const destination = valueAfter(args, "--destination");
   if (!destination) {
-    fail(["setup 必须显式提供 --destination，避免写入错误目录。"]);
+    fail([
+      "setup requires an explicit --destination to avoid writing to the wrong directory.",
+    ]);
     return;
   }
 
@@ -129,12 +131,16 @@ function runSetup(args) {
     (!relativeToSource.startsWith("..") &&
       !path.isAbsolute(relativeToSource))
   ) {
-    fail(["安装目标不能等于或位于当前源目录内部。"]);
+    fail([
+      "Install target must not equal or sit inside the current source directory.",
+    ]);
     return;
   }
 
   if (existsSync(target) && !force) {
-    fail([`目标已存在：${target}。如确认覆盖，请显式使用 --force。`]);
+    fail([
+      `Target already exists: ${target}. To overwrite, pass --force explicitly.`,
+    ]);
     return;
   }
 
@@ -153,7 +159,7 @@ function runSetup(args) {
   try {
     const published = collectPublishedFiles(packageRoot);
     if (published.errors.length > 0) {
-      throw new Error(published.errors.join("；"));
+      throw new Error(published.errors.join("; "));
     }
     for (const source of published.files) {
       const relative = path.relative(packageRoot, source);
@@ -165,7 +171,7 @@ function runSetup(args) {
     const stagedValidation = validatePackage(stagedTarget);
     if (!stagedValidation.valid) {
       fail([
-        "待安装副本未通过包校验。",
+        "Staged install copy failed package validation.",
         ...stagedValidation.errors,
       ]);
       return;
@@ -191,7 +197,7 @@ function runSetup(args) {
       throw error;
     }
   } catch (error) {
-    fail([`安装失败：${error.message}`]);
+    fail([`Install failed: ${error.message}`]);
     return;
   } finally {
     rmSync(stagingContainer, { recursive: true, force: true });
@@ -224,6 +230,6 @@ switch (command) {
     printHelp();
     break;
   default:
-    fail([`未知命令：${command}`]);
+    fail([`Unknown command: ${command}`]);
     printHelp();
 }

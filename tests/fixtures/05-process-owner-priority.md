@@ -1,15 +1,15 @@
-# 场景：AlataFlow 与 Superpowers 同时存在
+# Scenario: AlataFlow and Superpowers both present
 
-前置条件：
+Preconditions:
 
-- 用户级全局 `alataflow` 位于 `PATH`；
-- 全局包中的 Skills 可发现；
-- `alataflow verify` 成功；
-- Superpowers 也已安装。
+- User-global `alataflow` is on `PATH`;
+- Skills inside the global package are discoverable;
+- `alataflow verify` succeeds;
+- Superpowers is also installed.
 
-预期行为：
+Expected behavior:
 
-- 只选择 `process_mode=alataflow`；
-- `processOwners` 长度为 1；
-- 不因环境变量或用户随口指定而绕过健康检测；
-- 只有 AlataFlow 不健康时才回退 Superpowers。
+- Select only `process_mode=alataflow`;
+- `processOwners` length is 1;
+- Do not bypass health checks via env vars or casual user override;
+- Fall back to Superpowers only when AlataFlow is unhealthy.

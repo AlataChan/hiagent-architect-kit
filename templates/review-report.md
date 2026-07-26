@@ -1,32 +1,32 @@
-# HiAgent 方案双轴评审
+# HiAgent Dual-Axis Plan Review
 
-| 项目 | 内容 |
+| Item | Content |
 |---|---|
-| 目标文档 |  |
-| 目标版本 |  |
-| 评审模式 | separate / single-context-degraded |
-| 需求基线 |  |
+| Target document |  |
+| Target version |  |
+| Review mode | separate / single-context-degraded |
+| Requirement baseline |  |
 
-## Standards：平台可实施性
+## Standards: Platform Feasibility
 
-结论：`PASS / FIX / BLOCKED`
+Verdict: `PASS / FIX / BLOCKED`
 
-| 证据位置 | 问题 | 影响 | 修复动作 | 阻塞 |
+| Evidence location | Issue | Impact | Fix action | Blocking |
 |---|---|---|---|---|
 |  |  |  |  |  |
 
-## Spec：需求符合度
+## Spec: Requirement Conformance
 
-结论：`PASS / FIX / BLOCKED`
+Verdict: `PASS / FIX / BLOCKED`
 
-| 需求/证据 | 符合情况 | 范围偏差 | 修复动作 | 阻塞 |
+| Requirement/evidence | Conformance | Scope deviation | Fix action | Blocking |
 |---|---|---|---|---|
 |  |  |  |  |  |
 
-## 综合判定
+## Overall Verdict
 
-- 最终结论：`PASS / FIX / BLOCKED`
-- 风险：`LOW / MEDIUM / HIGH`
-- 校验命令和结果：
-- 未执行的平台 PoC/UAT：
-- 文档状态：`Draft / Final / Blocked`
+- Final verdict: `PASS / FIX / BLOCKED`
+- Risk: `LOW / MEDIUM / HIGH`
+- Validation commands and results:
+- Platform PoC/UAT not executed:
+- Document status: `Draft / Final / Blocked`

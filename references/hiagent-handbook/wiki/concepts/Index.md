@@ -1,6 +1,6 @@
 ---
-title: "HiAgent 知识库"
-summary: "HiAgent 智能体开发平台产品文档知识库主索引"
+title: "HiAgent Knowledge Base"
+summary: "Main index for the HiAgent agent development platform product documentation knowledge base"
 type: index
 tags: [index, HiAgent, 知识库]
 related:
@@ -10,66 +10,66 @@ related:
   - [[知识库]]
 ---
 
-# HiAgent 产品文档知识库
+# HiAgent Product Documentation Knowledge Base
 
-这是 HiAgent 智能体开发平台的产品文档知识库，提供完整的用户指南和开发参考。
+This is the product documentation knowledge base for the HiAgent agent development platform, providing complete user guides and development references.
 
-## 文档分类
+## Document Categories
 
-| 分类 | 说明 | 文档数 |
+| Category | Description | Document count |
 |------|------|--------|
-| [[入门指南]] | 产品概览、快速入门 | 4 |
-| [[智能体开发]] | 智能体创建、配置、开发 | 11 |
-| [[工作流]] | 工作流配置与使用 | 3 |
-| [[知识库]] | 知识库配置与使用 | 7 |
-| [[插件与提示词]] | 插件系统和提示词模板 | 7 |
-| [[模型管理]] | 模型接入与管理 | 4 |
-| [[运营管理]] | 发布、空间、用户、审批 | 16 |
-| [[集成与部署]] | 集成、部署、API、渠道 | 12 |
+| [[入门指南]] | Product overview, quick start | 4 |
+| [[智能体开发]] | Agent creation, configuration, development | 11 |
+| [[工作流]] | Workflow configuration and usage | 3 |
+| [[知识库]] | Knowledge base configuration and usage | 7 |
+| [[插件与提示词]] | Plugin system and prompt templates | 7 |
+| [[模型管理]] | Model integration and management | 4 |
+| [[运营管理]] | Publishing, workspace, users, approval | 16 |
+| [[集成与部署]] | Integration, deployment, API, channels | 12 |
 
-## 文档统计
+## Document Statistics
 
-- **原始文档**: 61 篇 (位于 `raw/` 目录)
-- **概念页面**: 8 个分类 (位于 `wiki/concepts/` 目录)
-- **主索引**: 1 个 (本文档)
+- **Raw documents**: 61 (in `raw/` directory)
+- **Concept pages**: 8 categories (in `wiki/concepts/` directory)
+- **Main index**: 1 (this document)
 
-## 快速导航
+## Quick Navigation
 
-### 入门
-- [[HiAgent 介绍]] - 产品概述、架构设计
-- [[使用前必读]] - 开始使用前的准备工作
-- [[HiAgent OpenAPI 通用说明]] - API 规范说明
+### Getting Started
+- [[HiAgent 介绍]] - Product overview and architecture
+- [[使用前必读]] - Prerequisites before use
+- [[HiAgent OpenAPI 通用说明]] - API specification
 
-### 核心能力
-- [[搭建智能体]] - 三种类型智能体创建
-- [[工作流]] - 工作流节点配置
-- [[知识库]] - 知识库配置
-- [[插件]] - 插件扩展
-- [[提示词模板]] - 提示词编写
+### Core Capabilities
+- [[搭建智能体]] - Three Agent types
+- [[工作流]] - Workflow node configuration
+- [[知识库]] - Knowledge base configuration
+- [[插件]] - Plugin extensions
+- [[提示词模板]] - Prompt authoring
 
-### 模型
-- [[模型管理]] - 模型接入
-- [[模型广场]] - 模型广场
-- [[大语言模型体验]] - LLM 体验
+### Models
+- [[模型管理]] - Model integration
+- [[模型广场]] - Model marketplace
+- [[大语言模型体验]] - LLM experience
 
-### 集成渠道
+### Integration Channels
 - [[企业微信 AI 群聊机器人搭建]]
 - [[微信公众号 AI 群聊机器人搭建]]
 - [[如何做飞书问答助手]]
 
-### API 参考
+### API Reference
 - [[智能体接口文档]]
 - [[知识库接口]]
 - [[空间、用户组织管理接口]]
 
-## 常见问题
+## FAQ
 
 - [[常见问题 - 智能体]]
 - [[常见问题 - 工作流]]
 - [[常见问题 - 知识库]]
 - [[常见问题 - 模型]]
 
-## 更新日志
+## Changelog
 
-- 2026-05-06: 升级为 kb skill 规范结构，创建 raw/ 目录分类存储原始文档
-- 2026-04-06: 初始知识库索引创建，完成 60 个文档的 frontmatter 添加
+- 2026-05-06: Upgraded to kb skill schema structure; created `raw/` directory for categorized raw documents
+- 2026-04-06: Initial knowledge base index created; frontmatter added to 60 documents

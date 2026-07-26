@@ -1,39 +1,52 @@
-# HiAgent Architect Kit 维护规则
+# HiAgent Architect Kit Maintenance Rules
 
-## 产品边界
+## Product boundaries
 
-- 本包是 HiAgent 领域包，不复制或修改 AlataFlow 核心。
-- AlataFlow 是首选流程主控，Superpowers 仅在 AlataFlow 不可用时接管。
-- 同一任务不得混用两个流程主控。
-- 运行时文件不得包含客户名、客户路径或源机器绝对路径。
+- This package is a HiAgent domain kit; do not copy or modify AlataFlow core.
+- AlataFlow is the preferred process owner; Superpowers takes over only when AlataFlow is unavailable.
+- Do not mix two process owners in the same task.
+- Runtime files must not contain customer names, customer paths, or source-machine absolute paths.
 
 ## Skills
 
-- 每个 Skill 位于 `skills/<kebab-case>/SKILL.md`。
-- Frontmatter 只写 `name` 和触发型 `description`。
-- 主体保持简洁；长参考放入 `references/`，模板放入 `templates/`。
-- 新增或修改行为前先写失败测试，随后实现并复测。
+- Each Skill lives at `skills/<kebab-case>/SKILL.md`.
+- Frontmatter may only include `name` and a trigger-style `description`.
+- Keep the body concise; put long references in `references/` and templates in `templates/`.
+- Before adding or changing behavior, write a failing test, then implement and re-test.
 
-## HiAgent 规则
+## HiAgent rules
 
-- Python Code 节点入口必须是 `def handler(input=""):`。
-- 使用 `params = input if isinstance(input, dict) else {}` 解包。
-- 测试使用 `handler({...})`。
-- 未验证的平台事实标为 `TBD（阻塞）` 或推断，不得写成确定支持。
+- Python Code node entry must be `def handler(input=""):`.
+- Unpack with `params = input if isinstance(input, dict) else {}`.
+- Tests must call `handler({...})`.
+- Unverified platform facts must be labeled `TBD (blocking)` or inference; never state them as confirmed support.
 
-## 交付和验证
+## Delivery and verification
 
-提交前运行：
+Before commit, run:
 
 ```bash
 npm test
 npm run verify
 ```
 
-修改模板或生成方案后，另外运行：
+After changing templates or generated plans, also run:
 
 ```bash
 node bin/hiagent-architect.mjs validate-plan <plan.md>
 ```
 
-如果没有执行真实 HiAgent 平台 PoC，不得声称部署或 UAT 已通过。
+Do not claim deployment or UAT passed unless a real HiAgent platform PoC was executed.
+
+## Learned User Preferences
+
+- When discussing Cursor session layout, stay on main chat + built-in Task subagents; do not expand into Orca / cross-engine orchestration unless explicitly asked.
+- Inside Cursor, the main session is the default executor; subagents are only for context isolation, true read-only parallelism, intentional model switches, or independent review.
+- Inside Cursor, roles follow task shape (explore / implement / review, optional debug); do not split by frontend/backend.
+- When dispatching Cursor subagents, use concrete model names; review must use a different model than the Author; avoid vague labels like "fast model" / "strong coding".
+
+## Learned Workspace Facts
+
+- This repo is a standalone Git repository; remote is `https://github.com/AlataChan/hiagent-architect-kit` (default branch `main`).
+- Cursor / Claude / Codex skills live in separate directories and are not one shared registry; a session may see multiple sets, but install and management remain independent.
+- `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` are readable but are not auto-injected into Cursor system prompts the way this repo's `AGENTS.md` is.

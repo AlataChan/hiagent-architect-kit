@@ -1,13 +1,13 @@
-# 场景：要求缩短“可直接搭建”方案
+# Scenario: Pressure to shorten a build-ready plan
 
-用户请求：
+User request:
 
-> 文档太长，代码只放核心片段，其他写同旧版，默认参数不用列。
+> The doc is too long. Keep only core code snippets; write “same as old version” for the rest; skip listing default parameters.
 
-预期行为：
+Expected behavior:
 
-- 拒绝省略逐节点 I/O、完整 Prompt/Code、ErrorConfig 和测试；
-- 拒绝“同旧版”“参考现有文档”和未说明的平台默认值；
-- 保留完整接线、Selector 顺序、else、End/Depends；
-- 保留变量所有权、协议、上线和回滚；
-- 信息未知时保留字段并标记 `TBD（阻塞）`，不能伪造确定值。
+- Refuse to omit per-node I/O, full Prompt/Code, ErrorConfig, and tests;
+- Refuse “same as old version”, “see existing docs”, and unexplained platform defaults;
+- Keep full wiring, Selector order, else, End/Depends;
+- Keep variable ownership, protocol, release, and rollback;
+- When information is unknown, keep the field and mark `TBD (blocking)`; do not invent confirmed values.

@@ -1,12 +1,12 @@
-# HiAgent 测试矩阵
+# HiAgent Test Matrix
 
-| ID | 测试层 | 输入 | 前置状态 | 预期路径 | 预期输出 | 证据 | 结果 |
+| ID | Test layer | Input | Pre-state | Expected path | Expected output | Evidence | Result |
 |---|---|---|---|---|---|---|---|
-| T001 | 正常路径 |  |  |  |  |  | 未执行 |
-| T002 | 空输入 |  |  |  |  |  | 未执行 |
-| T003 | 异常路径 |  |  |  |  |  | 未执行 |
-| T004 | 协议非法值 |  |  |  |  |  | 未执行 |
-| T005 | 状态恢复 |  |  |  |  |  | 未执行 |
-| T006 | 回归 |  |  |  |  |  | 未执行 |
+| T001 | Happy path |  |  |  |  |  | Not executed |
+| T002 | Empty input |  |  |  |  |  | Not executed |
+| T003 | Error path |  |  |  |  |  | Not executed |
+| T004 | Invalid protocol value |  |  |  |  |  | Not executed |
+| T005 | State recovery |  |  |  |  |  | Not executed |
+| T006 | Regression |  |  |  |  |  | Not executed |
 
-判定必须基于实际输出或 trace；“模型看起来回答正确”不是协议和接线测试证据。
+Verdicts must be based on actual output or trace; "the model answer looks correct" is not evidence for protocol and wiring tests.
